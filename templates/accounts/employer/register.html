@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}
+    Employer Register
+{% endblock %}
+
+{% block content %}
+
+    <div class="col-lg-6 offset-3">
+        <div class="box">
+            <h3 class="heading">Create Employer Account</h3>
+            <p class="lead">Connect with talented students and fresh graduates!</p>
+            <p class="text-muted">Register your company to post job openings and find the perfect candidates. If you have any questions, please feel free to <a href="{% url 'accounts:contact' %}">contact us</a>. Our team is here to support you!</p>
+            {% if form.errors %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="alert alert-danger alert-dismissable">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                            <strong>{{ error|escape }}</strong>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger alert-dismissable">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <strong>{{ error|escape }}</strong>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            <form action="" method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    {% if field.name == 'employer_type' %}
+
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }} <span class="text-danger">*</span></label>
+                            <select class="form-control" name="{{ field.name }}" id="id_{{ field.name }}" required>
+                                <option value="">Select Employer Type</option>
+                                <option value="individual">Individual</option>
+                                <option value="organization">Organization</option>
+                            </select>
+                            <small class="form-text text-muted">
+                                Choose "Individual" if you're hiring for yourself, or "Organization" if you represent a company.
+                            </small>
+                        </div>
+
+                    {% elif field.name == 'gender' %}
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="male gender"
+                                       value="male">
+                                <label class="form-check-label" for="male">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="female"
+                                       value="female">
+                                <label class="form-check-label" for="female">Female</label>
+                            </div>
+                        </div>
+
+                    {% else %}
+
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+                            <input type="{{ field.field.widget.input_type }}"
+                                   class="form-control"
+                                   name="{{ field.name }}"
+                                   id="id_{{ field.name }}"
+                                   placeholder="{{ field.field.widget.attrs.placeholder }}"
+                                   {% if field.field.required %}required{% endif %}>
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+                <div class="text-center">
+                    <button type="submit" class="btn btn-outline-white-primary"><i class="fa fa-user-md"></i> Register
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

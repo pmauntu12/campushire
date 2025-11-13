@@ -1,0 +1,334 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-select/css/bootstrap-select.min.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light-gray">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <h1 class="heading">Add a new position</h1>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        {% if form.errors %}
+          {% for field in form %}
+            {% for error in field.errors %}
+              <div class="alert alert-danger alert-dismissable">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong>{{ field.name }} {{ error|escape }}</strong>
+              </div>
+            {% endfor %}
+          {% endfor %}
+        {% endif %}
+        <form id="job-main-form" method="post" action="" class="job-add-form">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Job details</h4>
+              <p class="text-muted text-small">
+                Please provide detailed information about the position you're offering. Clear and comprehensive job descriptions help attract the right candidates. All job posts are reviewed to ensure quality and will be visible to students and graduates across universities once approved.
+              </p>
+              <hr />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="title">Job Title</label>
+              <input id="title" name="title" type="text" class="form-control" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="text">Job Description</label>
+              <textarea
+                id="text"
+                name="description"
+                rows="5"
+                class="form-control"
+                required
+              ></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 form-group">
+              <label for="location">Location</label>
+              <input
+                id="location"
+                name="location"
+                type="text"
+                placeholder="e.g. Dhaka, Bangladesh"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col-lg-4 form-group">
+              <label for="type">Type</label>
+              <select
+                id="type"
+                name="type"
+                class="form-control"
+                required
+              >
+                <option value="">Select job type</option>
+                <option value="1">Full time</option>
+                <option value="2">Part time</option>
+                <option value="3">Internship</option>
+              </select>
+            </div>
+            <div class="col-lg-4 form-group">
+              <label for="work_mode">Work Mode</label>
+              <select
+                id="work_mode"
+                name="work_mode"
+                class="form-control"
+                required
+              >
+                <option value="">Select work mode</option>
+                <option value="remote">Remote</option>
+                <option value="onsite">On-site</option>
+                <option value="hybrid">Hybrid</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="category">Category</label>
+              <select
+                id="category"
+                name="category"
+                class="form-control"
+                required
+              >
+                <option value="">Select category</option>
+                <option value="software-development">Software Development</option>
+                <option value="web-development">Web Development</option>
+                <option value="data-science">Data Science & Analytics</option>
+                <option value="digital-marketing">Digital Marketing</option>
+                <option value="graphic-design">Graphic Design</option>
+                <option value="content-writing">Content Writing</option>
+                <option value="research-assistant">Research Assistant</option>
+                <option value="teaching-tutor">Teaching/Tutoring</option>
+                <option value="business-development">Business Development</option>
+                <option value="customer-service">Customer Service</option>
+                <option value="data-entry">Data Entry</option>
+                <option value="accounting">Accounting & Finance</option>
+                <option value="hr">Human Resources</option>
+                <option value="sales">Sales & Marketing</option>
+                <option value="engineering">Engineering</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-6 form-group">
+              <label for="apply_url"
+                >Apply URL
+                <span class="note"
+                  >(users will apply on your website)</span
+                ></label
+              >
+              <input id="apply_url" type="url" class="form-control" />
+            </div>
+            <div class="col-lg-6 form-group">
+              <label for="validity">Validity of the post</label>
+              <input
+                id="validity"
+                name="last_date"
+                type="date"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Salary Information</h4>
+              <hr />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="salary_negotiable" id="salary_negotiable" value="true" checked>
+                <label class="form-check-label" for="salary_negotiable">
+                  Salary is Negotiable
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row" id="salary_range_fields">
+            <div class="col-lg-6 form-group">
+              <label for="salary_min">Minimum Salary (BDT) <span class="text-muted">(Optional)</span></label>
+              <input
+                id="salary_min"
+                name="salary_min"
+                type="number"
+                step="0.01"
+                class="form-control"
+                placeholder="e.g., 20000"
+              />
+            </div>
+            <div class="col-lg-6 form-group">
+              <label for="salary_max">Maximum Salary (BDT) <span class="text-muted">(Optional)</span></label>
+              <input
+                id="salary_max"
+                name="salary_max"
+                type="number"
+                step="0.01"
+                class="form-control"
+                placeholder="e.g., 30000"
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <hr class="margin-bottom--big" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Employer details</h4>
+              <p class="text-muted text-small">Employer information is pre-filled from your profile. You can modify it if needed.</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="company_name">Employer/Organization Name</label>
+              <input
+                id="company_name"
+                name="company_name"
+                type="text"
+                class="form-control"
+                value="{{ employer.company_name|default:employer.first_name }}"
+                required
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="company_description">Employer Description</label>
+              <textarea
+                id="company_description"
+                name="company_description"
+                rows="3"
+                class="form-control"
+                required
+              >{{ employer.description|default:"" }}</textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 form-group">
+              <label for="company_website">Website <span class="text-muted">(Optional)</span></label>
+              <input
+                id="company_website"
+                name="website"
+                type="url"
+                class="form-control"
+                value="{{ employer.website|default:"" }}"
+                placeholder="https://example.com"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <hr />
+              <div class="checkbox text-center">
+                <label>
+                  <input type="checkbox" id="terms_checkbox" required /> I agree with the
+                  <a href="{% url 'accounts:terms' %}" target="_blank">Terms and Conditions</a>.
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 text-center">
+              <hr />
+              <button type="submit" id="submitBtn" class="btn btn-outline-white-primary" disabled>
+                <i class="fa fa-magic"></i>
+                Save and publish
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block javascripts %}
+<script>
+  // Handle salary negotiable checkbox
+  document.addEventListener('DOMContentLoaded', function() {
+    const salaryNegotiable = document.getElementById('salary_negotiable');
+    const salaryRangeFields = document.getElementById('salary_range_fields');
+    const salaryMinInput = document.getElementById('salary_min');
+    const salaryMaxInput = document.getElementById('salary_max');
+
+    function toggleSalaryFields() {
+      if (salaryNegotiable && salaryNegotiable.checked) {
+        salaryRangeFields.style.display = 'none';
+        salaryMinInput.value = '';
+        salaryMaxInput.value = '';
+      } else {
+        salaryRangeFields.style.display = 'flex';
+      }
+    }
+
+    if (salaryNegotiable) {
+      salaryNegotiable.addEventListener('change', toggleSalaryFields);
+      toggleSalaryFields(); // Initialize on page load
+    }
+
+    // Enable/disable submit button based on required fields
+    const form = document.getElementById('job-main-form');
+    const submitBtn = document.getElementById('submitBtn');
+    const requiredFields = form.querySelectorAll('[required]:not([type="checkbox"])');
+    const termsCheckbox = document.getElementById('terms_checkbox');
+
+    function checkFormValidity() {
+      let allFilled = true;
+      
+      // Check all required text/select fields
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          allFilled = false;
+        }
+      });
+      
+      // Check terms checkbox
+      if (!termsCheckbox.checked) {
+        allFilled = false;
+      }
+      
+      submitBtn.disabled = !allFilled;
+    }
+
+    // Check on page load
+    checkFormValidity();
+
+    // Check on input change
+    requiredFields.forEach(field => {
+      field.addEventListener('input', checkFormValidity);
+      field.addEventListener('change', checkFormValidity);
+    });
+    
+    // Check on checkbox change
+    termsCheckbox.addEventListener('change', checkFormValidity);
+  });
+</script>
+{% endblock %}

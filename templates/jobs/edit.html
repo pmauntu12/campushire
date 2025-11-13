@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-select/css/bootstrap-select.min.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light-gray">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <h1 class="heading">Edit Job Position</h1>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        {% if form.errors %}
+          {% for field in form %}
+            {% for error in field.errors %}
+              <div class="alert alert-danger alert-dismissable">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                <strong>{{ field.name }} {{ error|escape }}</strong>
+              </div>
+            {% endfor %}
+          {% endfor %}
+        {% endif %}
+        <form id="job-main-form" method="post" action="" class="job-add-form">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Job details</h4>
+              <hr />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="title">Job Title</label>
+              <input id="title" name="title" type="text" class="form-control" value="{{ job.title }}" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="text">Job Description</label>
+              <textarea
+                id="text"
+                name="description"
+                rows="5"
+                class="form-control"
+              >{{ job.description }}</textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 form-group">
+              <label for="location">Location</label>
+              <input
+                id="location"
+                name="location"
+                type="text"
+                placeholder="e.g. Dhaka, Bangladesh"
+                class="form-control"
+                value="{{ job.location }}"
+              />
+            </div>
+            <div class="col-lg-4 form-group">
+              <label for="type">Type</label>
+              <select
+                id="type"
+                name="type"
+                class="form-control"
+              >
+                <option value="1" {% if job.type == '1' %}selected{% endif %}>Full time</option>
+                <option value="2" {% if job.type == '2' %}selected{% endif %}>Part time</option>
+                <option value="3" {% if job.type == '3' %}selected{% endif %}>Internship</option>
+              </select>
+            </div>
+            <div class="col-lg-4 form-group">
+              <label for="work_mode">Work Mode</label>
+              <select
+                id="work_mode"
+                name="work_mode"
+                class="form-control"
+              >
+                <option value="remote" {% if job.work_mode == 'remote' %}selected{% endif %}>Remote</option>
+                <option value="onsite" {% if job.work_mode == 'onsite' %}selected{% endif %}>On-site</option>
+                <option value="hybrid" {% if job.work_mode == 'hybrid' %}selected{% endif %}>Hybrid</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="category">Category</label>
+              <select
+                id="category"
+                name="category"
+                class="form-control"
+              >
+                <option value="software-development" {% if job.category == 'software-development' %}selected{% endif %}>Software Development</option>
+                <option value="web-development" {% if job.category == 'web-development' %}selected{% endif %}>Web Development</option>
+                <option value="data-science" {% if job.category == 'data-science' %}selected{% endif %}>Data Science & Analytics</option>
+                <option value="digital-marketing" {% if job.category == 'digital-marketing' %}selected{% endif %}>Digital Marketing</option>
+                <option value="graphic-design" {% if job.category == 'graphic-design' %}selected{% endif %}>Graphic Design</option>
+                <option value="content-writing" {% if job.category == 'content-writing' %}selected{% endif %}>Content Writing</option>
+                <option value="research-assistant" {% if job.category == 'research-assistant' %}selected{% endif %}>Research Assistant</option>
+                <option value="teaching-tutor" {% if job.category == 'teaching-tutor' %}selected{% endif %}>Teaching/Tutoring</option>
+                <option value="business-development" {% if job.category == 'business-development' %}selected{% endif %}>Business Development</option>
+                <option value="customer-service" {% if job.category == 'customer-service' %}selected{% endif %}>Customer Service</option>
+                <option value="data-entry" {% if job.category == 'data-entry' %}selected{% endif %}>Data Entry</option>
+                <option value="accounting" {% if job.category == 'accounting' %}selected{% endif %}>Accounting & Finance</option>
+                <option value="hr" {% if job.category == 'hr' %}selected{% endif %}>Human Resources</option>
+                <option value="sales" {% if job.category == 'sales' %}selected{% endif %}>Sales & Marketing</option>
+                <option value="engineering" {% if job.category == 'engineering' %}selected{% endif %}>Engineering</option>
+                <option value="other" {% if job.category == 'other' %}selected{% endif %}>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-xl-6 form-group">
+              <label for="validity">Validity of the post</label>
+              <input
+                id="validity"
+                name="last_date"
+                type="datetime-local"
+                class="form-control"
+                value="{{ job.last_date|date:'Y-m-d\TH:i' }}"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Salary Information</h4>
+              <hr />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="salary_negotiable" id="salary_negotiable" value="true" {% if job.salary_negotiable %}checked{% endif %}>
+                <label class="form-check-label" for="salary_negotiable">
+                  Salary is Negotiable
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-6 form-group">
+              <label for="salary_min">Minimum Salary (BDT) <span class="text-muted">(Optional)</span></label>
+              <input
+                id="salary_min"
+                name="salary_min"
+                type="number"
+                step="0.01"
+                class="form-control"
+                placeholder="e.g., 20000"
+                value="{{ job.salary_min|default:'' }}"
+              />
+            </div>
+            <div class="col-lg-6 form-group">
+              <label for="salary_max">Maximum Salary (BDT) <span class="text-muted">(Optional)</span></label>
+              <input
+                id="salary_max"
+                name="salary_max"
+                type="number"
+                step="0.01"
+                class="form-control"
+                placeholder="e.g., 30000"
+                value="{{ job.salary_max|default:'' }}"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <hr class="margin-bottom--big" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <h4>Employer details</h4>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="company_name">Employer/Organization Name</label>
+              <input
+                id="company_name"
+                name="company_name"
+                type="text"
+                class="form-control"
+                value="{{ job.company_name }}"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 form-group">
+              <label for="company_description">Employer Description</label>
+              <textarea
+                id="company_description"
+                name="company_description"
+                rows="3"
+                class="form-control"
+              >{{ job.company_description }}</textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-4 form-group">
+              <label for="company_website">Website <span class="text-muted">(Optional)</span></label>
+              <input
+                id="company_website"
+                name="website"
+                type="url"
+                class="form-control"
+                value="{{ job.website }}"
+                placeholder="https://example.com"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-lg-12 text-center">
+              <hr />
+              <button type="submit" class="btn btn-outline-white-primary">
+                <i class="fa fa-save"></i>
+                Update Job
+              </button>
+              <a href="{% url 'jobs:employer-dashboard' %}" class="btn btn-outline-secondary">
+                <i class="fa fa-times"></i>
+                Cancel
+              </a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

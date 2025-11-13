@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Edit Profile
+{% endblock %}
+
+{% block content %}
+    <div class="col-lg-6 offset-3">
+        <div class="box">
+            <h3 class="heading">Edit Student Profile</h3>
+            {% if form.errors %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="alert alert-danger alert-dismissable">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                            <strong>{{ error|escape }}</strong>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger alert-dismissable">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <strong>{{ error|escape }}</strong>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            
+            <!-- Current Profile Photo Display -->
+            {% if user.profile_photo %}
+            <div class="text-center mb-4">
+                <img src="{{ user.profile_photo.url }}" alt="Profile Photo" class="img-fluid rounded-circle" style="max-width: 150px;">
+                <p class="text-muted mt-2">Current Photo</p>
+                <form action="{% url 'jobs:student-remove-photo' %}" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to remove your profile photo?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-danger">
+                        <i class="fa fa-trash"></i> Remove Photo
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+            
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for field in form %}
+                    {% if field.name == 'profile_photo' %}
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                            <input type="file"
+                                   class="form-control-file"
+                                   name="{{ field.name }}"
+                                   id="id_{{ field.name }}"
+                                   accept="image/*">
+                            <small class="form-text text-muted">Upload a profile photo (optional)</small>
+                        </div>
+                    {% elif field.name == 'year_of_study' %}
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                            <select class="form-control" name="{{ field.name }}" id="id_{{ field.name }}">
+                                <option value="">---------</option>
+                                {% for choice in field.field.choices %}
+                                    <option value="{{ choice.0 }}" {% if field.value == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% elif field.name == 'gender' %}
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                            <br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="male" value="male" {% if field.value == 'male' %}checked{% endif %}>
+                                <label class="form-check-label" for="male">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="female" value="female" {% if field.value == 'female' %}checked{% endif %}>
+                                <label class="form-check-label" for="female">Female</label>
+                            </div>
+                        </div>
+                    {% elif field.name == 'bio' %}
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                            <textarea class="form-control"
+                                      name="{{ field.name }}"
+                                      id="id_{{ field.name }}"
+                                      rows="4"
+                                      placeholder="Write a brief bio about yourself...">{{ field.value|default:'' }}</textarea>
+                            <small class="form-text text-muted">This will be visible on your public profile</small>
+                        </div>
+                    {% else %}
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                            <input type="{{ field.field.widget.input_type }}"
+                                   class="form-control"
+                                   name="{{ field.name }}"
+                                   id="id_{{ field.name }}"
+                                   value="{{ field.value|default:'' }}"
+                                   placeholder="{{ field.field.widget.attrs.placeholder }}">
+                        </div>
+                    {% endif %}
+                {% endfor %}
+                <div class="text-center">
+                    <button type="submit" class="btn btn-outline-white-primary">
+                        <i class="fa fa-save"></i> Update Profile
+                    </button>
+                    <a href="{% url 'jobs:student-dashboard' %}" class="btn btn-outline-secondary">
+                        <i class="fa fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}
+    Student Register
+{% endblock %}
+
+{% block content %}
+
+    <div class="col-lg-6 offset-3">
+        <div class="box">
+            <h3 class="heading">Create Your Student Profile</h3>
+            <p class="lead">Join CampusHire and start your career journey!</p>
+            <p class="text-muted">Create your profile to access thousands of student-friendly job opportunities. If you have any questions, please feel free to <a href="#">contact us</a>. Our support team is here to help!</p>
+            {% if form.errors %}
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <div class="alert alert-danger alert-dismissable">
+                            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                            <strong>{{ error|escape }}</strong>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-danger alert-dismissable">
+                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                        <strong>{{ error|escape }}</strong>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            <form action="" method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    {% if field.name == 'year_of_study' %}
+
+                        <div class="form-group">
+                            <label for="year_of_study">Year of Study</label>
+                            <select class="form-control" name="year_of_study" id="year_of_study" required>
+                                <option value="">Select your year of study</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                                <option value="masters">Masters</option>
+                                <option value="phd">PhD</option>
+                                <option value="graduate">Recent Graduate</option>
+                            </select>
+                        </div>
+
+                    {% else %}
+
+                        <div class="form-group">
+                            <label for="id_{{ field.name }}">{{ field.label }}</label>
+                            <input type="{{ field.field.widget.input_type }}"
+                                   class="form-control"
+                                   name="{{ field.name }}"
+                                   id="id_{{ field.name }}"
+                                   placeholder="{{ field.field.widget.attrs.placeholder }}">
+                        </div>
+
+                    {% endif %}
+                {% endfor %}
+                <div class="text-center">
+                    <button type="submit" class="btn btn-outline-white-primary"><i class="fa fa-user-md"></i> Register
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+{% endblock %}

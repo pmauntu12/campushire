@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Employer Dashboard
+{% endblock %}
+
+{% block content %}
+
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2><i class="fa fa-dashboard"></i> Employer Dashboard</h2>
+                        <p class="text-muted">Manage your job postings and connect with talented students</p>
+                    </div>
+                    <div>
+                        <a href="{% url 'jobs:employer-jobs-create' %}" class="btn btn-primary btn-lg">
+                            <i class="fa fa-plus-circle"></i> Post New Job
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card text-white bg-primary h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center flex-grow-1">
+                            <div>
+                                <h6 class="card-title text-uppercase mb-0">Total Jobs</h6>
+                                <h2 class="mb-0 mt-2">{{ total_jobs }}</h2>
+                                <small class="text-white-50">All job postings</small>
+                            </div>
+                            <div>
+                                <i class="fa fa-briefcase fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-white bg-success h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center flex-grow-1">
+                            <div>
+                                <h6 class="card-title text-uppercase mb-0">Active Jobs</h6>
+                                <h2 class="mb-0 mt-2">{{ active_jobs }}</h2>
+                                <small class="text-white-50">Open positions</small>
+                            </div>
+                            <div>
+                                <i class="fa fa-check-circle fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-white bg-info h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center flex-grow-1">
+                            <div>
+                                <h6 class="card-title text-uppercase mb-0">Total Applicants</h6>
+                                <h2 class="mb-0 mt-2">{{ total_applicants }}</h2>
+                                <small class="text-white-50">All applications</small>
+                            </div>
+                            <div>
+                                <i class="fa fa-users fa-3x opacity-50"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs List -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0"><i class="fa fa-list"></i> Your Job Postings</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if jobs %}
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th width="35%">Job Title</th>
+                                            <th width="15%">Type</th>
+                                            <th width="10%">Status</th>
+                                            <th width="15%" class="text-center">Applicants</th>
+                                            <th width="15%">Posted</th>
+                                            <th width="10%" class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for job in jobs %}
+
+                                            <tr>
+                                                <td>
+                                                    <a href="{% url 'jobs:jobs-detail' job.id %}" class="font-weight-bold text-dark">
+                                                        {{ job.title }}
+                                                    </a>
+                                                    <br>
+                                                    <small class="text-muted">
+                                                        <i class="fa fa-map-marker"></i> {{ job.location }}
+                                                    </small>
+                                                </td>
+                                                <td>
+                                                    {% if job.type == '1' %}
+                                                        <span class="badge badge-primary">Full Time</span>
+                                                    {% elif job.type == '2' %}
+                                                        <span class="badge badge-info">Part Time</span>
+                                                    {% else %}
+                                                        <span class="badge badge-warning">Internship</span>
+                                                    {% endif %}
+                                                    <br>
+                                                    {% if job.work_mode == 'remote' %}
+                                                        <span class="badge badge-success mt-1">Remote</span>
+                                                    {% elif job.work_mode == 'hybrid' %}
+                                                        <span class="badge badge-secondary mt-1">Hybrid</span>
+                                                    {% else %}
+                                                        <span class="badge badge-dark mt-1">On-site</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    {% if job.filled %}
+                                                        <span class="badge badge-success">
+                                                            <i class="fa fa-check"></i> Filled
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="badge badge-primary">
+                                                            <i class="fa fa-clock-o"></i> Active
+                                                        </span>
+                                                    {% endif %}
+                                                </td>
+                                                <td class="text-center">
+                                                    <a href="{% url 'jobs:employer-dashboard-applicants' job.id %}" 
+                                                       class="btn btn-sm btn-outline-info">
+                                                        <i class="fa fa-users"></i> {{ job.applicants.count }}
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <small>{{ job.created_at|date:"M d, Y" }}</small>
+                                                    <br>
+                                                    <small class="text-muted">Expires: {{ job.last_date|date:"M d, Y" }}</small>
+                                                </td>
+                                                <td class="text-center">
+                                                    <div class="btn-group" role="group">
+                                                        <a href="{% url 'jobs:employer-jobs-edit' job.id %}" 
+                                                           class="btn btn-sm btn-outline-primary" 
+                                                           data-toggle="tooltip" 
+                                                           title="Edit Job">
+                                                            <i class="fa fa-edit"></i>
+                                                        </a>
+                                                        <a href="{% url 'jobs:job-mark-filled' job.id %}" 
+                                                           class="btn btn-sm btn-outline-success" 
+                                                           data-toggle="tooltip" 
+                                                           title="{% if job.filled %}Mark as Active{% else %}Mark as Filled{% endif %}">
+                                                            <i class="fa fa-check-circle"></i>
+                                                        </a>
+                                                        <a href="#" 
+                                                           class="btn btn-sm btn-outline-danger delete-job-btn" 
+                                                           data-job-id="{{ job.id }}" 
+                                                           data-job-title="{{ job.title }}"
+                                                           data-toggle="tooltip" 
+                                                           title="Delete Job">
+                                                            <i class="fa fa-trash"></i>
+                                                        </a>
+                                                    </div>
+                                                    <form id="delete-form-{{ job.id }}" 
+                                                          action="{% url 'jobs:employer-jobs-delete' job.id %}" 
+                                                          method="post" 
+                                                          style="display: none;">
+                                                        {% csrf_token %}
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fa fa-briefcase fa-5x text-muted mb-3"></i>
+                                <h4>No Jobs Posted Yet</h4>
+                                <p class="text-muted">Start posting jobs to connect with talented students</p>
+                                <a href="{% url 'jobs:employer-jobs-create' %}" class="btn btn-primary">
+                                    <i class="fa fa-plus-circle"></i> Post Your First Job
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            $('[data-toggle="tooltip"]').tooltip();
+            
+            // Handle delete button clicks
+            document.querySelectorAll('.delete-job-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var jobId = this.getAttribute('data-job-id');
+                    var jobTitle = this.getAttribute('data-job-title');
+                    
+                    if (confirm('Are you sure you want to delete "' + jobTitle + '"? This action cannot be undone.')) {
+                        document.getElementById('delete-form-' + jobId).submit();
+                    }
+                });
+            });
+        });
+    </script>
+
+    <style>
+        .opacity-50 {
+            opacity: 0.5;
+        }
+        .card {
+            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+            border: none;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        /* Ensure all stat cards have the same height */
+        .h-100 {
+            height: 100% !important;
+        }
+        .row.mb-4 {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .row.mb-4 > [class*='col-'] {
+            display: flex;
+            flex-direction: column;
+        }
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .btn-group .btn {
+            margin: 0 2px;
+        }
+    </style>
+
+{% endblock %}

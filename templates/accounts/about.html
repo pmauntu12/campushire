@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+About Us
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light-gray">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <h1 class="heading">About <span class="accent">CampusHire</span></h1>
+        <p class="lead">Connecting Students with Opportunities, One Job at a Time</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <h2 class="h3 mb-4">Who We Are</h2>
+        <p>CampusHire is Bangladesh's premier job portal dedicated exclusively to university students and fresh graduates. We understand the unique challenges students face when entering the job market, and we're here to bridge the gap between academic learning and professional success.</p>
+        
+        <p>Founded with a vision to empower the next generation of professionals, CampusHire provides a specialized platform where students can discover internships, part-time opportunities, and entry-level positions that align with their academic pursuits and career aspirations.</p>
+
+        <h2 class="h3 mt-5 mb-4">Our Mission</h2>
+        <p>Our mission is simple yet powerful: to make career opportunities accessible to every student in Bangladesh. We believe that every student deserves the chance to gain real-world experience, develop professional skills, and launch successful careers—regardless of their background or field of study.</p>
+
+        <h2 class="h3 mt-5 mb-4">What Makes Us Different</h2>
+        <div class="row mt-4">
+          <div class="col-md-6 mb-4">
+            <div class="p-4 bg-light rounded">
+              <h4 class="h5"><i class="fa fa-graduation-cap text-primary"></i> Student-Focused</h4>
+              <p>Unlike general job portals, we exclusively cater to students and recent graduates, ensuring every opportunity is relevant to your academic level and career stage.</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="p-4 bg-light rounded">
+              <h4 class="h5"><i class="fa fa-briefcase text-primary"></i> Quality Opportunities</h4>
+              <p>We carefully vet every employer and job posting to ensure you have access to legitimate, valuable opportunities that contribute to your professional growth.</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="p-4 bg-light rounded">
+              <h4 class="h5"><i class="fa fa-university text-primary"></i> University Partnerships</h4>
+              <p>We work closely with universities across Bangladesh to understand student needs and connect them with employers seeking fresh talent.</p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="p-4 bg-light rounded">
+              <h4 class="h5"><i class="fa fa-rocket text-primary"></i> Easy to Use</h4>
+              <p>Our intuitive platform makes it simple to create your profile, search for jobs, and apply—all in just a few clicks.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="h3 mt-5 mb-4">Our Values</h2>
+        <ul class="list-unstyled">
+          <li class="mb-3"><strong><i class="fa fa-check-circle text-success"></i> Integrity:</strong> We maintain transparency in all our operations and ensure authentic job postings.</li>
+          <li class="mb-3"><strong><i class="fa fa-check-circle text-success"></i> Accessibility:</strong> We believe career opportunities should be available to all students, regardless of their circumstances.</li>
+          <li class="mb-3"><strong><i class="fa fa-check-circle text-success"></i> Innovation:</strong> We continuously improve our platform to better serve students and employers.</li>
+          <li class="mb-3"><strong><i class="fa fa-check-circle text-success"></i> Support:</strong> We're committed to supporting students throughout their job search journey.</li>
+        </ul>
+
+        <h2 class="h3 mt-5 mb-4">Join Our Community</h2>
+        <p>Whether you're a first-year student looking for your first internship, a final-year student seeking full-time opportunities, or a recent graduate starting your career journey, CampusHire is here to help you succeed.</p>
+        
+        <p class="mb-5"><strong>Ready to take the next step in your career?</strong> <a href="{% url 'accounts:student-register' %}">Create your profile today</a> and discover opportunities waiting for you!</p>
+
+        <div class="text-center mb-5">
+          <a href="{% url 'accounts:student-register' %}" class="btn btn-primary btn-lg mr-3 mb-3">Get Started as Student</a>
+          <a href="{% url 'accounts:employer-register' %}" class="btn btn-outline-primary btn-lg mb-3">Post Jobs as Employer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

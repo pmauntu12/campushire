@@ -1,0 +1,359 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+<style>
+    /* Light Mode (Default) */
+    :root {
+        --bg-primary: #f5f7fa;
+        --bg-secondary: #ffffff;
+        --text-primary: #2c3e50;
+        --text-secondary: #6c757d;
+        --border-color: #e1e8ed;
+        --accent-blue: #243b71;
+        --accent-green: #75b642;
+        --accent-gold: #edba57;
+        --shadow-light: rgba(0, 0, 0, 0.08);
+        --shadow-hover: rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Override Django admin default background for light mode */
+    body {
+        background-color: #f5f7fa !important;
+        color: var(--text-primary) !important;
+    }
+    
+    #content {
+        background-color: #f5f7fa !important;
+    }
+    
+    /* Remove background from admin header/title area */
+    #content-main {
+        background: #f5f7fa !important;
+    }
+    
+    #content h1 {
+        background: transparent !important;
+        color: var(--text-primary) !important;
+    }
+    
+    /* Admin Header Colors - Match other admin pages */
+    #header {
+        background: linear-gradient(to right, #417690, #264b5d) !important;
+        color: #ffffff !important;
+    }
+    
+    #branding h1,
+    #branding h1 a:link,
+    #branding h1 a:visited {
+        color: #ffffff !important;
+    }
+    
+    #user-tools a {
+        color: #ffffff !important;
+    }
+    
+    #user-tools a:hover {
+        color: #ffc107 !important;
+    }
+    
+    .breadcrumbs {
+        background: #264b5d !important;
+        color: #ffffff !important;
+    }
+    
+    .breadcrumbs a {
+        color: #ffffff !important;
+    }
+    
+    .breadcrumbs a:hover {
+        color: #8bc34a !important;
+    }
+    
+    /* Dark Mode */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg-primary: #36647b;
+            --bg-secondary: #2d3139;
+            --text-primary: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --border-color: #3c4149;
+            --accent-blue: #4a6fa5;
+            --accent-green: #8bc34a;
+            --accent-gold: #ffc107;
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(0, 0, 0, 0.5);
+        }
+        
+        body {
+            background-color: #36647b !important;
+            color: var(--text-primary) !important;
+        }
+        
+        #content {
+            background-color: #36647b !important;
+        }
+        
+        /* Remove background from admin header/title area in dark mode */
+        #content-main {
+            background: #36647b !important;
+        }
+        
+        #content h1 {
+            background: transparent !important;
+            color: var(--text-primary) !important;
+        }
+        
+        /* Dark mode - maintain header colors */
+        #header {
+            background: linear-gradient(to right, #417690, #264b5d) !important;
+            color: #ffffff !important;
+        }
+        
+        #branding h1,
+        #branding h1 a:link,
+        #branding h1 a:visited {
+            color: #ffffff !important;
+        }
+        
+        #user-tools a {
+            color: #ffffff !important;
+        }
+        
+        .breadcrumbs {
+            background: #264b5d !important;
+            color: #ffffff !important;
+        }
+        
+        .breadcrumbs a {
+            color: #ffffff !important;
+        }
+        
+        /* Dark mode - dashboard title */
+        .dashboard-title h1 {
+            color: var(--text-primary);
+        }
+        
+        .dashboard-title p {
+            color: var(--text-secondary);
+        }
+        
+        .title-divider {
+            background: linear-gradient(to right, transparent, var(--border-color), transparent);
+        }
+    }
+    
+    .admin-dashboard {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px 25px;
+    }
+    
+    .dashboard-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .dashboard-title h1 {
+        color: var(--text-primary);
+        font-size: 2.2em;
+        margin: 0 0 12px 0;
+        font-weight: 600;
+    }
+    
+    .dashboard-title p {
+        color: var(--text-secondary);
+        font-size: 1.05em;
+        margin: 0 0 20px 0;
+    }
+    
+    .title-divider {
+        border: 0;
+        height: 2px;
+        background: linear-gradient(to right, transparent, var(--border-color), transparent);
+        margin: 30px 0 50px 0;
+    }
+    
+    /* Statistics in a single row */
+    .statistics-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+    
+    .stat-box {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+    }
+    
+    .stat-box:nth-child(1)::before {
+        background: var(--accent-green);
+    }
+    
+    .stat-box:nth-child(2)::before {
+        background: var(--accent-gold);
+    }
+    
+    .stat-box:nth-child(3)::before {
+        background: var(--accent-blue);
+    }
+    
+    .stat-box:nth-child(4)::before {
+        background: #17a2b8;
+    }
+    
+    .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px var(--shadow-hover);
+    }
+    
+    .stat-value {
+        font-size: 3.2em;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1;
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        font-size: 1em;
+        color: var(--text-secondary);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Management Actions */
+    .management-section {
+        margin-top: 60px;
+    }
+    
+    .section-title {
+        color: var(--text-primary);
+        font-size: 1.6em;
+        font-weight: 600;
+        margin-bottom: 30px;
+        text-align: center;
+        padding-bottom: 15px;
+        border-bottom: 2px solid var(--border-color);
+    }
+    
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+    
+    .action-card {
+        display: block;
+        padding: 25px 30px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        text-align: center;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 500;
+        font-size: 1.1em;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .action-card:hover {
+        background: var(--accent-blue);
+        color: white;
+        border-color: var(--accent-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px var(--shadow-hover);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .statistics-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .statistics-row {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+        }
+        
+        .action-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .dashboard-title h1 {
+            font-size: 1.8em;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <div class="statistics-row">
+        <div class="stat-box">
+            <div class="stat-value">{{ total_students }}</div>
+            <div class="stat-label">Students</div>
+        </div>
+        
+        <div class="stat-box">
+            <div class="stat-value">{{ total_employers }}</div>
+            <div class="stat-label">Employers</div>
+        </div>
+        
+        <div class="stat-box">
+            <div class="stat-value">{{ total_jobs }}</div>
+            <div class="stat-label">Total Jobs</div>
+        </div>
+        
+        <div class="stat-box">
+            <div class="stat-value">{{ total_applications }}</div>
+            <div class="stat-label">Applications</div>
+        </div>
+    </div>
+
+    <div class="management-section">
+        <h2 class="section-title">Management</h2>
+        <div class="action-grid">
+            <a href="{% url 'admin:accounts_user_changelist' %}?role__exact=employee" class="action-card">
+                Manage Students
+            </a>
+            <a href="{% url 'admin:accounts_user_changelist' %}?role__exact=employer" class="action-card">
+                Manage Employers
+            </a>
+            <a href="{% url 'admin:jobsapp_job_changelist' %}" class="action-card">
+                Manage Jobs
+            </a>
+            <a href="{% url 'admin:jobsapp_applicant_changelist' %}" class="action-card">
+                View Applications
+            </a>
+        </div>
+    </div>
+</div>
+
+{{ block.super }}
+{% endblock %}

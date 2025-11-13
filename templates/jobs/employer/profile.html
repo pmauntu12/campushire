@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Employer Profile Card -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fa fa-building"></i> Employer Profile</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 text-center">
+                            {% if employer.profile_photo %}
+                                <img src="{{ employer.profile_photo.url }}" alt="Company Logo" class="img-fluid rounded" style="max-width: 200px;">
+                            {% else %}
+                                <i class="fa fa-building fa-5x text-muted"></i>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-9">
+                            <h3>{{ employer.first_name }}</h3>
+                            {% if employer.employer_type %}
+                            <p class="text-muted">
+                                <span class="badge badge-info">
+                                    {% if employer.employer_type == 'individual' %}
+                                        <i class="fa fa-user"></i> Individual Employer
+                                    {% else %}
+                                        <i class="fa fa-building"></i> Organization
+                                    {% endif %}
+                                </span>
+                            </p>
+                            {% endif %}
+                            
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <p><strong><i class="fa fa-envelope"></i> Email:</strong><br>{{ employer.email }}</p>
+                                </div>
+                                {% if employer.phone_number %}
+                                <div class="col-md-6">
+                                    <p><strong><i class="fa fa-phone"></i> Phone:</strong><br>{{ employer.phone_number }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="row">
+                                {% if employer.last_name %}
+                                <div class="col-md-6">
+                                    <p><strong><i class="fa fa-map-marker"></i> Address:</strong><br>{{ employer.last_name }}</p>
+                                </div>
+                                {% endif %}
+                                <div class="col-md-6">
+                                    <p><strong><i class="fa fa-calendar"></i> Member Since:</strong><br>
+                                        {% if employer.member_since %}
+                                            {{ employer.member_since|date:"F Y" }}
+                                        {% else %}
+                                            {{ employer.date_joined|date:"F Y" }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+
+                            {% if employer.description %}
+                            <div class="row mt-3">
+                                <div class="col-md-12">
+                                    <p><strong><i class="fa fa-info-circle"></i> About Us:</strong></p>
+                                    <p>{{ employer.description }}</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            {% if request.user == employer %}
+                            <div class="mt-4">
+                                <a href="{% url 'jobs:employer-profile-edit' %}" class="btn btn-primary">
+                                    <i class="fa fa-edit"></i> Edit Profile
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fa fa-edit"></i> Edit Employer Profile</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Current Profile Photo -->
+                    {% if user.profile_photo %}
+                    <div class="text-center mb-4">
+                        <img src="{{ user.profile_photo.url }}" alt="Company Logo" class="img-fluid rounded" style="max-width: 200px;">
+                        <br><br>
+                        <form action="{% url 'jobs:employer-remove-photo' %}" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to remove your profile photo?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="fa fa-trash"></i> Remove Photo
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                            {% for field in form %}
+                                {% for error in field.errors %}
+                                    <div class="alert alert-danger alert-dismissable">
+                                        <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                        <strong>{{ error|escape }}</strong>
+                                    </div>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                                <div class="alert alert-danger alert-dismissable">
+                                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                                    <strong>{{ error|escape }}</strong>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                        
+                        <!-- Profile Photo Upload -->
+                        <div class="form-group">
+                            <label for="{{ form.profile_photo.id_for_label }}">
+                                Company Logo
+                                {% if form.profile_photo.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+                            {{ form.profile_photo|add_class:"form-control-file" }}
+                            {% if form.profile_photo.help_text %}
+                                <small class="form-text text-muted">{{ form.profile_photo.help_text }}</small>
+                            {% endif %}
+                            {% if form.profile_photo.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.profile_photo.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Company Name -->
+                        <div class="form-group">
+                            <label for="{{ form.first_name.id_for_label }}">
+                                {{ form.first_name.label }}
+                                {% if form.first_name.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+                            {{ form.first_name|add_class:"form-control" }}
+                            {% if form.first_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.first_name.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-group">
+                            <label for="{{ form.last_name.id_for_label }}">
+                                {{ form.last_name.label }}
+                                {% if form.last_name.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+                            {{ form.last_name|add_class:"form-control" }}
+                            {% if form.last_name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.last_name.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Employer Type -->
+                        <div class="form-group">
+                            <label for="{{ form.employer_type.id_for_label }}">
+                                {{ form.employer_type.label }}
+                                {% if form.employer_type.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+                            {{ form.employer_type|add_class:"form-control" }}
+                            <small class="form-text text-muted">
+                                Choose "Individual" if you're hiring for yourself, or "Organization" if you represent a company.
+                            </small>
+                            {% if form.employer_type.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.employer_type.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="form-group">
+                            <label for="{{ form.phone_number.id_for_label }}">
+                                Contact Phone
+                                {% if form.phone_number.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+                            {{ form.phone_number|add_class:"form-control" }}
+                            {% if form.phone_number.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.phone_number.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label for="{{ form.description.id_for_label }}">
+                                About Your Company
+                                {% if form.description.field.required %}
+                                    <span class="text-danger">*</span>
+                                {% endif %}
+                            </label>
+                            {{ form.description|add_class:"form-control" }}
+                            <small class="form-text text-muted">
+                                Describe your company, mission, and what makes you a great employer. This will be visible on your public profile and job postings.
+                            </small>
+                            {% if form.description.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.description.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save"></i> Save Changes
+                            </button>
+                            <a href="{% url 'jobs:employer-profile' user.id %}" class="btn btn-secondary">
+                                <i class="fa fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

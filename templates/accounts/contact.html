@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+Contact Us
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light-gray">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <h1 class="heading">Contact <span class="accent">CampusHire</span></h1>
+        <p class="lead">We're here to help! Get in touch with us</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <h2 class="h3 mb-4">Get in Touch</h2>
+        <p>Have questions, feedback, or need assistance? We'd love to hear from you! Our team is dedicated to providing the best experience for both students and employers on CampusHire.</p>
+
+        <div class="row mt-5">
+          <div class="col-md-6 mb-4">
+            <div class="p-4 bg-light rounded h-100">
+              <h4 class="h5"><i class="fa fa-envelope text-primary"></i> Email Us</h4>
+              <p class="mb-2"><strong>General Inquiries:</strong></p>
+              <p><a href="mailto:info@campushire.com">info@campushire.com</a></p>
+              <p class="mb-2 mt-3"><strong>Support:</strong></p>
+              <p><a href="mailto:support@campushire.com">support@campushire.com</a></p>
+              <p class="mb-2 mt-3"><strong>Employer Relations:</strong></p>
+              <p><a href="mailto:employers@campushire.com">employers@campushire.com</a></p>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="p-4 bg-light rounded h-100">
+              <h4 class="h5"><i class="fa fa-phone text-primary"></i> Call Us</h4>
+              <p class="mb-2"><strong>Student Support:</strong></p>
+              <p>+880 1XXX-XXXXXX</p>
+              <p class="text-muted small">Available: Saturday - Thursday, 9 AM - 6 PM</p>
+              <p class="mb-2 mt-3"><strong>Employer Hotline:</strong></p>
+              <p>+880 1XXX-XXXXXX</p>
+              <p class="text-muted small">Available: Saturday - Thursday, 10 AM - 5 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 p-4 bg-light rounded">
+          <h4 class="h5"><i class="fa fa-map-marker text-primary"></i> Visit Our Office</h4>
+          <p class="mb-2"><strong>CampusHire Headquarters</strong></p>
+          <p>House #123, Road #45<br>
+          Banani, Dhaka 1213<br>
+          Bangladesh</p>
+          <p class="text-muted small mt-3">Office Hours: Saturday - Thursday, 9:00 AM - 6:00 PM<br>
+          Closed on Fridays and Public Holidays</p>
+        </div>
+
+        <h2 class="h3 mt-5 mb-4">Frequently Asked Questions</h2>
+        <div class="mb-3">
+          <h5 class="mb-2">For Students:</h5>
+          <ul>
+            <li>How do I create a profile? <a href="{% url 'accounts:student-register' %}">Register here</a> and fill in your details.</li>
+            <li>Is CampusHire free for students? Yes! Creating a profile and applying for jobs is completely free.</li>
+            <li>How do I apply for jobs? Browse jobs, click on a position, and hit the "Apply" button.</li>
+            <li>Can I edit my profile? Yes, log in and go to your profile settings to update information.</li>
+          </ul>
+        </div>
+
+        <div class="mb-3">
+          <h5 class="mb-2">For Employers:</h5>
+          <ul>
+            <li>How do I post a job? <a href="{% url 'accounts:employer-register' %}">Register as an employer</a> and access your dashboard.</li>
+            <li>What types of positions can I post? Internships, part-time jobs, full-time positions suitable for students and fresh graduates.</li>
+            <li>How long does it take for a job to be approved? Most jobs are reviewed and published within 24 hours.</li>
+            <li>Can I view applicants? Yes, all applicants are visible in your employer dashboard.</li>
+          </ul>
+        </div>
+
+        <h2 class="h3 mt-5 mb-4">Follow Us</h2>
+        <p>Stay connected and get the latest updates on job opportunities, career tips, and more!</p>
+        <div class="mb-5">
+          <a href="#" class="btn btn-outline-primary mr-2 mb-2"><i class="fa fa-facebook"></i> Facebook</a>
+          <a href="#" class="btn btn-outline-primary mr-2 mb-2"><i class="fa fa-linkedin"></i> LinkedIn</a>
+          <a href="#" class="btn btn-outline-primary mr-2 mb-2"><i class="fa fa-twitter"></i> Twitter</a>
+          <a href="#" class="btn btn-outline-primary mr-2 mb-2"><i class="fa fa-instagram"></i> Instagram</a>
+        </div>
+
+        <div class="alert alert-info">
+          <h5><i class="fa fa-info-circle"></i> Report an Issue</h5>
+          <p class="mb-0">If you encounter any technical issues or have concerns about a job posting, please email us at <a href="mailto:support@campushire.com">support@campushire.com</a> with details. We'll respond within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
